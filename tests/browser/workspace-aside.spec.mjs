@@ -3,7 +3,7 @@
 // when the reader is narrow, it floats over the history and the composer's end
 // while open.
 import { test, expect } from "./fixture.mjs";
-import { open, settle } from "./timeline.mjs";
+import { open, settle, wheel } from "./timeline.mjs";
 
 test.use({
   pluginFixtures: true,
@@ -193,7 +193,7 @@ test("the wheel beside or below a short docked plan scrolls the history", async 
   ]) {
     const before = await region.evaluate((element) => element.scrollTop);
     await page.mouse.move(point.x, point.y);
-    for (let i = 0; i < 3; i++) await page.mouse.wheel(0, -120);
+    for (let i = 0; i < 3; i++) await wheel(page, -120, region);
     await expect
       .poll(() => region.evaluate((element) => element.scrollTop))
       .toBeLessThan(before - 100);
